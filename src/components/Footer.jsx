@@ -34,6 +34,13 @@ class Footer extends Component {
                 <li><a href='https://firebase.google.com/' target='_blank' rel='noopener noreferrer'><img src={firebaseLogo} alt='firebase' /></a></li>
                 <li><a href='https://ondrejbures.goatcounter.com/' target='_blank' rel='noopener noreferrer'><img src={goatcounterLogo} alt='goatcounter' /></a></li>
                 <li><span>est. 2017</span></li>
+                {this.props.onToggleNight && (
+                  <li>
+                    <button type='button' className='night-toggle' onClick={this.props.onToggleNight}>
+                      {this.props.night ? 'classic sky' : 'night horizon'}
+                    </button>
+                  </li>
+                )}
             </ul>
         </div>
       </div>

@@ -3667,6 +3667,31 @@ button.chip.add:hover {
   align-items: center;
   white-space: nowrap;
 }
+.powered-by ul li button.night-toggle {
+  /* switches between the aurora and the night horizon version of the site */
+  border: none;
+  border-bottom: 1px dotted currentColor;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+.powered-by ul li button.night-toggle:hover {
+  background: none;
+  color: var(--contrastColor);
+}
+html.night-pending .content,
+html.night-pending .footer {
+  /* the night horizon version is loading and will reveal these itself */
+  opacity: 0;
+}
+html.night-pending .navigation nav {
+  opacity: 0;
+  transform: translateY(-250%);
+}
+html.night-pending .footer {
+  transform: translateY(130%);
+}
 .powered-by ul li svg {
   height: 20px;
 }

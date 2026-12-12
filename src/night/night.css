@@ -1,0 +1,350 @@
+/* Night horizon: styles for the film backdrop. Loaded only with the
+   NightHorizon chunk; everything is scoped to .night-* classes or to the
+   html.night-* state classes that component sets. */
+
+html.night-on {
+  /* tuning knobs */
+  --night-dim-max: 0.66;      /* how dark the scene gets behind page content (0 to 1) */
+  --night-hero-gap: 120px;    /* space left under the headline when it rests in the clearing */
+  background: #050914;
+}
+
+.night-scene {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  background: #050914;
+  transform-origin: 50% 45%;
+  transition: transform 1.4s ease-in-out;
+}
+.night-scene.drift {
+  /* slow push-in while resting on the landing */
+  transform: scale(1.045) translate(0.3%, -0.5%);
+  transition: transform 50s ease-out;
+}
+.night-still,
+.night-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.night-still {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.night-still.fade-in {
+  animation: night-fade-in 600ms ease-out both;
+}
+.night-video {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease-out; /* fades out over the still when a clip ends */
+}
+.night-video.show {
+  opacity: 1;
+  transition: none;
+}
+.night-scene canvas.night-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: auto;
+  pointer-events: none;
+  transition: opacity 600ms ease-in-out;
+}
+.night-scene canvas.night-fx.off {
+  opacity: 0;
+  transition: none;
+}
+.night-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 9, 20, var(--night-dim-max));
+  pointer-events: none;
+  transition: opacity 500ms ease-out;
+}
+.night-floor {
+  /* darkens the snowy foreground of the clearing under the headline and footer */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 9, 20, 0.82), rgba(5, 9, 20, 0.45) 22%, rgba(5, 9, 20, 0) 46%);
+  pointer-events: none;
+  transition: opacity 1.6s ease-in-out;
+}
+@keyframes night-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* page content steps aside while the camera is moving */
+html.night-on .content {
+  transition: opacity 600ms ease-in-out 150ms;
+}
+html.night-on .footer,
+html.night-on .navigation nav {
+  transition: opacity 600ms ease-in-out 150ms, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.night-playing .content,
+html.night-playing:not(.night-home-flight) .footer {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+/* the home page is the scene itself: no home cards, nothing to scroll */
+html.night-home {
+  overflow: hidden;
+}
+html.night-home .content {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+/* on the landing the footer waits below the screen and the menu above it;
+   both slide in as the camera settles in the clearing, so the sections are
+   only reachable from there */
+html.night-home-flight .footer,
+html.night-home-flight .navigation nav {
+  transition: opacity 600ms ease-in-out 1.5s, transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s;
+}
+html.night-footer-down .footer,
+html.night-footer-down .navigation nav {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden; /* also takes the links out of keyboard reach */
+  transition: opacity 500ms ease-in, transform 700ms ease-in, visibility 0s 700ms;
+}
+html.night-footer-down .footer {
+  transform: translateY(130%);
+}
+html.night-footer-down .navigation nav {
+  transform: translateY(-250%);
+}
+html.night-playing .container,
+html.night-landing .container {
+  pointer-events: none;
+}
+html.night-on .navigation {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}
+html.night-on .footer {
+  border-top-color: rgba(236, 229, 195, 0.22);
+}
+
+/* headline: centred on the landing, slides down to rest in the clearing */
+.night-landing-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  animation: night-fade-in 900ms ease-out 200ms both;
+}
+.night-landing-overlay.low {
+  cursor: auto;
+  pointer-events: none;
+}
+.night-hero {
+  box-sizing: border-box;
+  max-width: 600px;
+  margin-left: max(15px, calc((100vw - 1210px) / 2));
+  padding-right: 15px;
+  text-shadow: 0 2px 18px rgba(3, 6, 14, 0.85);
+  transition: transform 1.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.night-landing-overlay.low .night-hero {
+  /* from the middle of the screen down to --night-hero-gap above its bottom edge */
+  transform: translateY(calc(50vh - 50% - var(--night-hero-gap)));
+}
+.night-hero h1 {
+  font-size: 52px;
+  line-height: 1.1;
+  margin: 0;
+}
+.night-kicker {
+  color: var(--contrastColor);
+  font-family: var(--monoFont);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  line-height: 20px;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+/* the invitation on the landing: a dot drifting down a line, bottom centre */
+.night-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(3, 6, 14, 0.9);
+  transition: opacity 500ms ease-in-out;
+}
+.night-cue-line {
+  position: relative;
+  width: 1px;
+  height: 54px;
+  margin: 0 auto 14px;
+  background: linear-gradient(rgba(236, 229, 195, 0), rgba(236, 229, 195, 0.55));
+}
+.night-cue-line i {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--contrastColor);
+  box-shadow: 0 0 8px rgba(232, 193, 90, 0.9);
+  animation: night-cue-drift 2.8s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes night-cue-drift {
+  0% { transform: translateY(0); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateY(50px); opacity: 0; }
+}
+.night-cue p {
+  color: var(--primaryColor);
+  font-family: var(--monoFont);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  line-height: 16px;
+  margin: 0;
+  text-transform: uppercase;
+}
+.night-landing-overlay.low .night-cue {
+  /* only for the landing */
+  opacity: 0;
+}
+.night-landing-overlay.low .night-cue-line i {
+  animation: none;
+}
+
+/* landmark labels in the clearing */
+.night-spots {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: night-fade-in 700ms ease-out both;
+}
+/* each landmark is one link: a box around the whole object, with its label inside */
+a.night-zone {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+a.night-zone:before {
+  /* warm light over the landmark while pointed at */
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 206, 130, 0.30), rgba(255, 196, 120, 0.12) 55%, rgba(255, 196, 120, 0));
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-in-out;
+}
+a.night-zone:hover:before,
+a.night-zone:focus-visible:before {
+  opacity: 1;
+}
+.night-zone .night-spot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* the dot at the bottom of the stem sits just above the landmark's light */
+  transform: translate(-50%, calc(-100% - 12px));
+  padding-bottom: 4px;
+  color: var(--brightColor);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+  text-shadow: 0 1px 10px rgba(3, 6, 14, 0.9);
+  transition: color 200ms ease-in-out, transform 200ms ease-in-out;
+  white-space: nowrap;
+}
+.night-zone .night-spot span:after {
+  content: '.';
+  color: var(--contrastColor);
+}
+.night-zone .night-spot:before {
+  /* stem from the label down to the landmark */
+  content: '';
+  order: 2;
+  width: 1px;
+  height: 34px;
+  margin-top: 4px;
+  background: linear-gradient(rgba(236, 229, 195, 0.75), rgba(236, 229, 195, 0.15));
+  transition: height 200ms ease-in-out;
+}
+.night-zone .night-spot:after {
+  content: '';
+  order: 3;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(236, 229, 195, 0.8);
+  border-radius: 50%;
+  transition: background 200ms ease-in-out, border-color 200ms ease-in-out;
+}
+a.night-zone:hover .night-spot,
+a.night-zone:focus-visible .night-spot {
+  color: var(--contrastColor);
+  transform: translate(-50%, calc(-100% - 16px));
+}
+a.night-zone:hover .night-spot:before,
+a.night-zone:focus-visible .night-spot:before {
+  height: 42px;
+}
+a.night-zone:hover .night-spot:after,
+a.night-zone:focus-visible .night-spot:after {
+  background: var(--contrastColor);
+  border-color: var(--contrastColor);
+}
+
+@media (max-width: 768px) {
+  html.night-on {
+    --night-hero-gap: 200px; /* the footer stacks into two rows here */
+  }
+  .night-hero h1 {
+    font-size: 34px;
+  }
+  .night-zone .night-spot {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-scene,
+  .night-scene.drift {
+    transform: none;
+    transition: none;
+  }
+  .night-hero,
+  html.night-on .footer,
+  html.night-on .navigation nav {
+    transition-duration: 1ms;
+    transition-delay: 0s;
+  }
+  .night-cue-line i {
+    animation: none;
+    top: 25px;
+  }
+}
